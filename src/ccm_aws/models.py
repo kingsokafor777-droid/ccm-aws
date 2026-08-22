@@ -116,7 +116,7 @@ class SourceSnapshot(StrictModel):
     page_count: int = Field(ge=0, le=100_000)
     next_token_present: bool = False
     status_reason: str | None = Field(default=None, min_length=1, max_length=512)
-    payload: dict[str, Any]
+    payload: dict[str, Any] = Field(json_schema_extra={"additionalProperties": True})
     content_hash: str | None = None
 
     @field_validator("payload")
@@ -227,7 +227,7 @@ class NormalizedFact(StrictModel):
     region: str | None = Field(default=None, min_length=1, max_length=64)
     source: AWSObservationSource
     source_snapshot_hash: str
-    attributes: dict[str, Any]
+    attributes: dict[str, Any] = Field(json_schema_extra={"additionalProperties": True})
     content_hash: str | None = None
 
     @field_validator("source_snapshot_hash", "content_hash")

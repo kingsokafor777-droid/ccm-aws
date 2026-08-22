@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ccm-aws"
-version = "0.1.0"
+version = "0.1.1"
 description = "Read-only AWS snapshot normalization and evidence-ready source facts for continuous control monitoring."
 readme = "README.md"
 requires-python = ">=3.10"
