@@ -1,0 +1,268 @@
+{
+  "account_id": "123456789012",
+  "collected_at": "2026-08-21T17:42:00Z",
+  "collection_id": "aws_baseline",
+  "content_hash": "sha256:b8134dd50473ee9f01f350b73bb3e48a935c8cabbb47c70934d8801eaa8aec6d",
+  "coverage": [
+    {
+      "collection_state": "complete",
+      "region": null,
+      "scope": "global",
+      "source": "iam_users",
+      "source_hash": "sha256:581ae391ef105b4b8800fe6d993b2094b1461177db0bfa89acee4b1297b7bd83",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": null,
+      "scope": "global",
+      "source": "iam_mfa_devices",
+      "source_hash": "sha256:c41f39dc5fcc6109494b6c8b456b995c42d459651ebcc06b6af00d18e521227c",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": null,
+      "scope": "global",
+      "source": "s3_buckets",
+      "source_hash": "sha256:b36ef44cb426b032497628081ceb143496d47a4048c5613d9a59c4e39757d5c4",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "s3_default_encryption",
+      "source_hash": "sha256:370280032a3a9d6d9ecb1b934789dc8d831faf349de59a06f5ca093b003089e2",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "s3_public_access_block",
+      "source_hash": "sha256:33930b6b3748d79cedc879a0637d15edbd4ffde100e100e98b83460e56f8fad7",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "cloudtrail_trails",
+      "source_hash": "sha256:a988d335dfffe8a8f576ed72586b477fcdc540191cd9726f56b09c0fec3cf53d",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "config_recorders",
+      "source_hash": "sha256:7b98555772d9939df83ec696f38478d6d718fdcdb16d3439366568c36d366641",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "kms_key_metadata",
+      "source_hash": "sha256:412157ee8403bf6b7756f299f1764c1a9a4e734318e23d1a90d4e4544db6450a",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "security_groups",
+      "source_hash": "sha256:a2bdb1f3e32b792f45d0df61c6149bccd21e971ea8ceee0ebd6dd74d12afb31f",
+      "status_reason": null
+    },
+    {
+      "collection_state": "complete",
+      "region": "us-east-1",
+      "scope": "regional",
+      "source": "flow_logs",
+      "source_hash": "sha256:45dddc1c347ce773cc2874a0dc96e0b5c104556630f33c696c9a9b6f615e18ca",
+      "status_reason": null
+    }
+  ],
+  "facts": [
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "Arn": "arn:aws:iam::123456789012:user/alice",
+        "PasswordLastUsed": "2026-08-01T00:00:00Z",
+        "Path": "/",
+        "UserId": "AIDAEXAMPLEALICE",
+        "UserName": "alice"
+      },
+      "content_hash": "sha256:039905fe9664d67b1a76da73a28839e02877c7a7f39e689a70884c1b6abb1b49",
+      "fact_id": "awsfact_d2e5a01be6e53d750c18e2de",
+      "region": null,
+      "resource_id": "arn:aws:iam::123456789012:user/alice",
+      "resource_kind": "aws_iam_user",
+      "schema_version": "ccm.aws/v1",
+      "source": "iam_users",
+      "source_snapshot_hash": "sha256:581ae391ef105b4b8800fe6d993b2094b1461177db0bfa89acee4b1297b7bd83"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "EnableDate": "2026-01-01T00:00:00Z",
+        "SerialNumber": "arn:aws:iam::123456789012:mfa/alice",
+        "UserName": "alice"
+      },
+      "content_hash": "sha256:e59d1d3ef1c946ad0913a2f88e173e256e92ade9239af169f437f412aacd0707",
+      "fact_id": "awsfact_949b07b450f74523860afc0d",
+      "region": null,
+      "resource_id": "alice",
+      "resource_kind": "aws_iam_user_mfa",
+      "schema_version": "ccm.aws/v1",
+      "source": "iam_mfa_devices",
+      "source_snapshot_hash": "sha256:c41f39dc5fcc6109494b6c8b456b995c42d459651ebcc06b6af00d18e521227c"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "BucketArn": "arn:aws:s3:::example-evidence-store",
+        "BucketRegion": "us-east-1",
+        "Name": "example-evidence-store"
+      },
+      "content_hash": "sha256:ee9e0e0e18eaf2fa172f910821353efd90e12ab798dc9cd8df2d2d75c1665954",
+      "fact_id": "awsfact_b57825611fef4734246b64c3",
+      "region": null,
+      "resource_id": "arn:aws:s3:::example-evidence-store",
+      "resource_kind": "aws_s3_bucket",
+      "schema_version": "ccm.aws/v1",
+      "source": "s3_buckets",
+      "source_snapshot_hash": "sha256:b36ef44cb426b032497628081ceb143496d47a4048c5613d9a59c4e39757d5c4"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "KMSMasterKeyID": "arn:aws:kms:us-east-1:123456789012:key/example",
+        "Name": "example-evidence-store",
+        "SSEAlgorithm": "aws:kms"
+      },
+      "content_hash": "sha256:ab7fd3b01c92476591c778344f7c57b014a8351d473345dabd926363785ed436",
+      "fact_id": "awsfact_2e03fdd6464cad3c6a671a04",
+      "region": "us-east-1",
+      "resource_id": "arn:aws:s3:::example-evidence-store",
+      "resource_kind": "aws_s3_bucket_encryption",
+      "schema_version": "ccm.aws/v1",
+      "source": "s3_default_encryption",
+      "source_snapshot_hash": "sha256:370280032a3a9d6d9ecb1b934789dc8d831faf349de59a06f5ca093b003089e2"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "BlockPublicAcls": true,
+        "BlockPublicPolicy": true,
+        "IgnorePublicAcls": true,
+        "Name": "example-evidence-store",
+        "RestrictPublicBuckets": true
+      },
+      "content_hash": "sha256:6420690427a2eed2b8c2b7aa9f4cfe623abcc2b78fbdc2415a87d46c16efc31c",
+      "fact_id": "awsfact_5b68c64fee84b949e0169345",
+      "region": "us-east-1",
+      "resource_id": "arn:aws:s3:::example-evidence-store",
+      "resource_kind": "aws_s3_bucket_public_access",
+      "schema_version": "ccm.aws/v1",
+      "source": "s3_public_access_block",
+      "source_snapshot_hash": "sha256:33930b6b3748d79cedc879a0637d15edbd4ffde100e100e98b83460e56f8fad7"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "IncludeGlobalServiceEvents": true,
+        "IsMultiRegionTrail": true,
+        "KmsKeyId": "arn:aws:kms:us-east-1:123456789012:key/example",
+        "LogFileValidationEnabled": true,
+        "Name": "organization-trail",
+        "S3BucketName": "example-evidence-store",
+        "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/organization-trail"
+      },
+      "content_hash": "sha256:2a4abd6017967971db27b94377d5d2eef2066021abe5c85148de779f2d2900a7",
+      "fact_id": "awsfact_f589e78ed5c22f2f52ec9b39",
+      "region": "us-east-1",
+      "resource_id": "arn:aws:cloudtrail:us-east-1:123456789012:trail/organization-trail",
+      "resource_kind": "aws_cloudtrail_trail",
+      "schema_version": "ccm.aws/v1",
+      "source": "cloudtrail_trails",
+      "source_snapshot_hash": "sha256:a988d335dfffe8a8f576ed72586b477fcdc540191cd9726f56b09c0fec3cf53d"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "arn": "arn:aws:config:us-east-1:123456789012:configuration-recorder/default",
+        "name": "default",
+        "recordingGroup": {
+          "allSupported": true,
+          "includeGlobalResourceTypes": true
+        }
+      },
+      "content_hash": "sha256:03241d5d12bd46c433310732bb2509d36b0a9f9aa1a2b08f8e4d54d3b307b626",
+      "fact_id": "awsfact_a6da759f9b8673582d9536e0",
+      "region": "us-east-1",
+      "resource_id": "arn:aws:config:us-east-1:123456789012:configuration-recorder/default",
+      "resource_kind": "aws_config_recorder",
+      "schema_version": "ccm.aws/v1",
+      "source": "config_recorders",
+      "source_snapshot_hash": "sha256:7b98555772d9939df83ec696f38478d6d718fdcdb16d3439366568c36d366641"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "Arn": "arn:aws:kms:us-east-1:123456789012:key/example",
+        "KeyManager": "CUSTOMER",
+        "KeyState": "Enabled",
+        "KeyUsage": "ENCRYPT_DECRYPT"
+      },
+      "content_hash": "sha256:649231fd93ff4c47c424cd5e7530e3333f4fc3e726826bb9c6f35b79907e30c5",
+      "fact_id": "awsfact_344dea63812fac22e5c9683e",
+      "region": "us-east-1",
+      "resource_id": "arn:aws:kms:us-east-1:123456789012:key/example",
+      "resource_kind": "aws_kms_key_metadata",
+      "schema_version": "ccm.aws/v1",
+      "source": "kms_key_metadata",
+      "source_snapshot_hash": "sha256:412157ee8403bf6b7756f299f1764c1a9a4e734318e23d1a90d4e4544db6450a"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "GroupId": "sg-0123456789abcdef0",
+        "GroupName": "application",
+        "IpPermissions": [],
+        "IpPermissionsEgress": [],
+        "VpcId": "vpc-0123456789abcdef0"
+      },
+      "content_hash": "sha256:7f11704cdf4d7eda9bd8d54eb82c80bf95fbbb7737e2d05e65ed573143e133ee",
+      "fact_id": "awsfact_799307daccc4ca67c84655bc",
+      "region": "us-east-1",
+      "resource_id": "sg-0123456789abcdef0",
+      "resource_kind": "aws_security_group",
+      "schema_version": "ccm.aws/v1",
+      "source": "security_groups",
+      "source_snapshot_hash": "sha256:a2bdb1f3e32b792f45d0df61c6149bccd21e971ea8ceee0ebd6dd74d12afb31f"
+    },
+    {
+      "account_id": "123456789012",
+      "attributes": {
+        "FlowLogId": "fl-0123456789abcdef0",
+        "FlowLogStatus": "ACTIVE",
+        "ResourceId": "vpc-0123456789abcdef0",
+        "TrafficType": "ALL"
+      },
+      "content_hash": "sha256:dd8e5f075580f800f3bdc4c1a4e8e458090beabf0fb54184b2577aa6fddc7427",
+      "fact_id": "awsfact_c583c3ad1cf3d3e252c0ffac",
+      "region": "us-east-1",
+      "resource_id": "fl-0123456789abcdef0",
+      "resource_kind": "aws_flow_log",
+      "schema_version": "ccm.aws/v1",
+      "source": "flow_logs",
+      "source_snapshot_hash": "sha256:45dddc1c347ce773cc2874a0dc96e0b5c104556630f33c696c9a9b6f615e18ca"
+    }
+  ],
+  "readiness": "ready",
+  "schema_version": "ccm.aws/v1",
+  "source_bundle_hash": "sha256:a5aebb8f9b1a79258ac6da35a029a59f1f954e04c2901db866d5e0c25b2eba4e"
+}

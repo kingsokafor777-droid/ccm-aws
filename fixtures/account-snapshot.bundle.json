@@ -1,0 +1,267 @@
+{
+  "account_id": "123456789012",
+  "collected_at": "2026-08-21T17:42:00Z",
+  "collection_id": "aws_baseline",
+  "collector_version": "1.0.0",
+  "content_hash": "sha256:a5aebb8f9b1a79258ac6da35a029a59f1f954e04c2901db866d5e0c25b2eba4e",
+  "expected_sources": [
+    "iam_users",
+    "iam_mfa_devices",
+    "s3_buckets",
+    "s3_default_encryption",
+    "s3_public_access_block",
+    "cloudtrail_trails",
+    "config_recorders",
+    "kms_key_metadata",
+    "security_groups",
+    "flow_logs"
+  ],
+  "schema_version": "ccm.aws/v1",
+  "snapshots": [
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:581ae391ef105b4b8800fe6d993b2094b1461177db0bfa89acee4b1297b7bd83",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "Users": [
+          {
+            "Arn": "arn:aws:iam::123456789012:user/alice",
+            "PasswordLastUsed": "2026-08-01T00:00:00Z",
+            "Path": "/",
+            "UserId": "AIDAEXAMPLEALICE",
+            "UserName": "alice"
+          }
+        ]
+      },
+      "region": null,
+      "schema_version": "ccm.aws/v1",
+      "scope": "global",
+      "source": "iam_users",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:c41f39dc5fcc6109494b6c8b456b995c42d459651ebcc06b6af00d18e521227c",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "MFADevices": [
+          {
+            "EnableDate": "2026-01-01T00:00:00Z",
+            "SerialNumber": "arn:aws:iam::123456789012:mfa/alice",
+            "UserName": "alice"
+          }
+        ]
+      },
+      "region": null,
+      "schema_version": "ccm.aws/v1",
+      "scope": "global",
+      "source": "iam_mfa_devices",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:b36ef44cb426b032497628081ceb143496d47a4048c5613d9a59c4e39757d5c4",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "Buckets": [
+          {
+            "BucketArn": "arn:aws:s3:::example-evidence-store",
+            "BucketRegion": "us-east-1",
+            "Name": "example-evidence-store"
+          }
+        ]
+      },
+      "region": null,
+      "schema_version": "ccm.aws/v1",
+      "scope": "global",
+      "source": "s3_buckets",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:370280032a3a9d6d9ecb1b934789dc8d831faf349de59a06f5ca093b003089e2",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "Buckets": [
+          {
+            "KMSMasterKeyID": "arn:aws:kms:us-east-1:123456789012:key/example",
+            "Name": "example-evidence-store",
+            "SSEAlgorithm": "aws:kms"
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "s3_default_encryption",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:33930b6b3748d79cedc879a0637d15edbd4ffde100e100e98b83460e56f8fad7",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "Buckets": [
+          {
+            "BlockPublicAcls": true,
+            "BlockPublicPolicy": true,
+            "IgnorePublicAcls": true,
+            "Name": "example-evidence-store",
+            "RestrictPublicBuckets": true
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "s3_public_access_block",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:a988d335dfffe8a8f576ed72586b477fcdc540191cd9726f56b09c0fec3cf53d",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "trailList": [
+          {
+            "IncludeGlobalServiceEvents": true,
+            "IsMultiRegionTrail": true,
+            "KmsKeyId": "arn:aws:kms:us-east-1:123456789012:key/example",
+            "LogFileValidationEnabled": true,
+            "Name": "organization-trail",
+            "S3BucketName": "example-evidence-store",
+            "TrailARN": "arn:aws:cloudtrail:us-east-1:123456789012:trail/organization-trail"
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "cloudtrail_trails",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:7b98555772d9939df83ec696f38478d6d718fdcdb16d3439366568c36d366641",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "ConfigurationRecorders": [
+          {
+            "arn": "arn:aws:config:us-east-1:123456789012:configuration-recorder/default",
+            "name": "default",
+            "recordingGroup": {
+              "allSupported": true,
+              "includeGlobalResourceTypes": true
+            }
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "config_recorders",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:412157ee8403bf6b7756f299f1764c1a9a4e734318e23d1a90d4e4544db6450a",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "Keys": [
+          {
+            "Arn": "arn:aws:kms:us-east-1:123456789012:key/example",
+            "KeyManager": "CUSTOMER",
+            "KeyState": "Enabled",
+            "KeyUsage": "ENCRYPT_DECRYPT"
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "kms_key_metadata",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:a2bdb1f3e32b792f45d0df61c6149bccd21e971ea8ceee0ebd6dd74d12afb31f",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "SecurityGroups": [
+          {
+            "GroupId": "sg-0123456789abcdef0",
+            "GroupName": "application",
+            "IpPermissions": [],
+            "IpPermissionsEgress": [],
+            "VpcId": "vpc-0123456789abcdef0"
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "security_groups",
+      "status_reason": null
+    },
+    {
+      "account_id": "123456789012",
+      "api_version": "2026-08-21",
+      "collection_state": "complete",
+      "content_hash": "sha256:45dddc1c347ce773cc2874a0dc96e0b5c104556630f33c696c9a9b6f615e18ca",
+      "next_token_present": false,
+      "observed_at": "2026-08-21T17:42:00Z",
+      "page_count": 1,
+      "payload": {
+        "FlowLogs": [
+          {
+            "FlowLogId": "fl-0123456789abcdef0",
+            "FlowLogStatus": "ACTIVE",
+            "ResourceId": "vpc-0123456789abcdef0",
+            "TrafficType": "ALL"
+          }
+        ]
+      },
+      "region": "us-east-1",
+      "schema_version": "ccm.aws/v1",
+      "scope": "regional",
+      "source": "flow_logs",
+      "status_reason": null
+    }
+  ]
+}

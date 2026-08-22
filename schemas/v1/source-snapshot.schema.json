@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "AWSObservationSource": {
+      "enum": [
+        "iam_users",
+        "iam_mfa_devices",
+        "s3_buckets",
+        "s3_default_encryption",
+        "s3_public_access_block",
+        "s3_versioning",
+        "cloudtrail_trails",
+        "cloudtrail_status",
+        "config_recorders",
+        "config_recorder_status",
+        "kms_keys",
+        "kms_key_metadata",
+        "kms_key_rotation",
+        "vpcs",
+        "security_groups",
+        "network_acls",
+        "flow_logs",
+        "vpc_endpoints"
+      ],
+      "title": "AWSObservationSource",
+      "type": "string"
+    },
+    "CollectionState": {
+      "enum": [
+        "complete",
+        "partial",
+        "unavailable",
+        "error"
+      ],
+      "title": "CollectionState",
+      "type": "string"
+    },
+    "SnapshotScope": {
+      "enum": [
+        "global",
+        "regional"
+      ],
+      "title": "SnapshotScope",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One caller-supplied, self-sealing API snapshot with an explicit coverage state.",
+  "properties": {
+    "account_id": {
+      "pattern": "^\\d{12}$",
+      "title": "Account Id",
+      "type": "string"
+    },
+    "api_version": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "title": "Api Version",
+      "type": "string"
+    },
+    "collection_state": {
+      "$ref": "#/$defs/CollectionState"
+    },
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "next_token_present": {
+      "default": false,
+      "title": "Next Token Present",
+      "type": "boolean"
+    },
+    "observed_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "page_count": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Page Count",
+      "type": "integer"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Region"
+    },
+    "schema_version": {
+      "const": "ccm.aws/v1",
+      "default": "ccm.aws/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/SnapshotScope"
+    },
+    "source": {
+      "$ref": "#/$defs/AWSObservationSource"
+    },
+    "status_reason": {
+      "anyOf": [
+        {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status Reason"
+    }
+  },
+  "required": [
+    "source",
+    "account_id",
+    "scope",
+    "observed_at",
+    "api_version",
+    "collection_state",
+    "page_count",
+    "payload"
+  ],
+  "title": "SourceSnapshot",
+  "type": "object"
+}
